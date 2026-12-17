@@ -29,10 +29,10 @@ DISPLAY = {
 
 ID2LABEL = {0: "World", 1: "Sports", 2: "Business", 3: "Sci/Tech"}
 STYLE = {
-    "World": ("🌍", "#38bdf8"),
-    "Sports": ("⚽", "#4ade80"),
-    "Business": ("💼", "#fbbf24"),
-    "Sci/Tech": ("🚀", "#c084fc"),
+    "World": ("🌍", "#0EA5E9"),
+    "Sports": ("⚽", "#2563EB"),
+    "Business": ("💼", "#1D4ED8"),
+    "Sci/Tech": ("🚀", "#1E40AF"),
 }
 EXAMPLES = [
     "Manchester United beat Chelsea 2-1 in the Premier League",
@@ -44,35 +44,105 @@ EXAMPLES = [
 # -------------------- Styling --------------------
 st.markdown("""
 <style>
-.block-container {max-width: 1100px; padding-top: 2rem;}
-.hero {
-    text-align:center; padding:28px; border-radius:20px; color:white;
-    background:linear-gradient(120deg,#0ea5e9,#8b5cf6,#ec4899);
-    margin-bottom:24px;
+/* NewsPulse blue-and-white theme */
+.stApp {
+    background: linear-gradient(135deg, #F7FBFF 0%, #EAF4FF 55%, #F4F9FF 100%);
+    color: #09265C;
 }
-.hero h1 {color:white; margin:0; font-size:2.5rem;}
-.hero p {color:white; margin:6px 0 0;}
+.block-container {
+    max-width: 1250px;
+    padding-top: 1.4rem;
+    padding-bottom: 3rem;
+}
+h1, h2, h3, h4, p, label, .stMarkdown, .stCaption {
+    color: #09265C;
+}
+[data-testid="stImage"] img {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(20, 91, 180, 0.16);
+}
 .result-card {
-    border:2px solid var(--accent); border-radius:18px;
-    padding:20px; margin:12px 0;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid var(--accent);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 12px 0;
+    box-shadow: 0 8px 24px rgba(30, 91, 160, 0.09);
+    color: #09265C;
 }
-.result-title {text-align:center; font-size:1.8rem; font-weight:800; color:var(--accent);}
+.result-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+}
 .result-icon {text-align:center; font-size:3.5rem;}
-.bar-row {display:grid; grid-template-columns:110px 1fr 65px; gap:10px;
-          align-items:center; margin:12px 0;}
-.bar-track {height:12px; background:rgba(128,128,128,.22);
-            border-radius:9px; overflow:hidden;}
+.bar-row {
+    display:grid;
+    grid-template-columns:110px 1fr 65px;
+    gap:10px;
+    align-items:center;
+    margin:12px 0;
+    color:#12366F;
+}
+.bar-track {
+    height:12px;
+    background:#DCEBFA;
+    border-radius:9px;
+    overflow:hidden;
+}
 .bar-fill {height:12px; border-radius:9px;}
-.note {text-align:center; opacity:.7; margin-top:14px; font-size:.9rem;}
+.note {
+    text-align:center;
+    color:#55739B;
+    margin-top:14px;
+    font-size:.9rem;
+}
+div[data-baseweb="select"] > div,
+.stTextArea textarea,
+.stTextInput input,
+.stFileUploader section {
+    background:#FFFFFF !important;
+    color:#09265C !important;
+    border:1px solid #B8D5F5 !important;
+    border-radius:12px !important;
+}
+.stTextArea textarea::placeholder,
+.stTextInput input::placeholder {
+    color:#7894B8 !important;
+}
+.stButton > button,
+.stDownloadButton > button {
+    background:linear-gradient(110deg,#0878E8,#1455C0);
+    color:#FFFFFF;
+    border:0;
+    border-radius:12px;
+    font-weight:700;
+    box-shadow:0 5px 14px rgba(8,120,232,.20);
+}
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background:linear-gradient(110deg,#0566CC,#0B3F9C);
+    color:#FFFFFF;
+    border:0;
+}
+button[data-baseweb="tab"] {
+    color:#17457F !important;
+    font-weight:650;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    color:#0878E8 !important;
+}
+div[data-testid="stAlert"] {
+    border-radius:12px;
+}
+hr {border-color:#C7DDF5;}
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
-<div class="hero">
-  <h1>⚡ NewsPulse</h1>
-  <p>News topic classification · Compare your AG News models</p>
-</div>
-""", unsafe_allow_html=True)
+# The banner image is stored beside this Python file in the GitHub repository.
+st.image("newspulse_banner.webp", use_container_width=True)
 
 
 # -------------------- Model discovery/loading --------------------
