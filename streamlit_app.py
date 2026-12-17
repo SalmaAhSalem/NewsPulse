@@ -57,10 +57,23 @@ st.markdown("""
 h1, h2, h3, h4, p, label, .stMarkdown, .stCaption {
     color: #09265C;
 }
+/* Make only the banner image extend across the full browser width */
+div[data-testid="stImage"] {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+}
+
 [data-testid="stImage"] img {
-    width: 100%;
-    border-radius: 18px;
-    box-shadow: 0 12px 32px rgba(20, 91, 180, 0.16);
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
 }
 .result-card {
     background: rgba(255, 255, 255, 0.92);
