@@ -315,10 +315,7 @@ if not AVAILABLE:
     st.stop()
 
 st.caption("Available models: " + " · ".join(model_label(n) for n in AVAILABLE))
-if len(AVAILABLE) < len(DISPLAY):
-    missing = [model_label(n) for n in DISPLAY if n not in AVAILABLE]
-    st.info("Not found in your Hugging Face account: " + ", ".join(missing))
-
+ 
 if "history" not in st.session_state:
     st.session_state.history = []
 
